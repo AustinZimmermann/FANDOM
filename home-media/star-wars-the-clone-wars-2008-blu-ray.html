@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Wars: The Clone Wars (2008 Blu-ray) | DVD Wiki | Fandom</title>
+  <style>
+    :root {
+      --fandom-rail: #262626;
+      --fandom-pink: #fa005a;
+      --fandom-plum: #520044;
+      --accent: #006cb0;
+      --accent-dark: #004e80;
+      --page-bg: #eef2f6;
+      --content-bg: #ffffff;
+      --surface: #f5f7fa;
+      --border: #d6dce3;
+      --text: #1e1e1e;
+      --text-muted: #5a636e;
+      --link: #006cb0;
+      --radius: 6px;
+    }
+
+    body.dark {
+      --page-bg: #121417;
+      --content-bg: #1c1f24;
+      --surface: #252a32;
+      --border: #3a404a;
+      --text: #e6e8eb;
+      --text-muted: #a1a8b3;
+      --link: #5cb3ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Rubik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14.5px;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Left Fandom Global Rail */
+    .global-rail {
+      width: 66px;
+      background: var(--fandom-rail);
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 0;
+      gap: 14px;
+      z-index: 40;
+    }
+
+    .fandom-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fa005a, #ff7a00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #fff;
+      letter-spacing: -1px;
+      user-select: none;
+    }
+
+    .rail-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #d6d6d6;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      gap: 2px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .rail-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .rail-spacer {
+      flex: 1;
+    }
+
+    /* Main Wrapper */
+    .app-shell {
+      margin-left: 66px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Community Header */
+    .community-header {
+      background: linear-gradient(110deg, #0d2342 0%, #163d70 55%, #0e2c57 100%);
+      color: #fff;
+      padding: 18px 28px 0;
+      border-bottom: 3px solid var(--fandom-pink);
+    }
+
+    .community-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+    }
+
+    .wiki-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wiki-wordmark {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #0b60c2;
+      border: 2px solid #7ec8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .wiki-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .wiki-sub {
+      font-size: 12px;
+      color: #bdd8f7;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wiki-search {
+      display: flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .wiki-search input {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 7px 12px;
+      font-size: 13px;
+      outline: none;
+      width: 190px;
+    }
+
+    .wiki-search input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .wiki-search button {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .wiki-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .wiki-nav a {
+      color: #e6f1ff;
+      padding: 9px 2px;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .wiki-nav a:hover,
+    .wiki-nav a.active {
+      text-decoration: none;
+      border-bottom-color: #ffe81f;
+      color: #fff;
+    }
+
+    /* Article Layout */
+    .page-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 22px auto 36px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .article-card {
+      background: var(--content-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 32px;
+      min-width: 0;
+    }
+
+    .article-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .article-cats {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .article-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .page-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-wiki {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-wiki.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-wiki:hover {
+      filter: brightness(0.95);
+    }
+
+    .article-lead-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Portable Infobox (floated right inside article) */
+    .infobox {
+      float: right;
+      width: 274px;
+      margin: 0 0 18px 22px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      font-size: 12.8px;
+      overflow: hidden;
+    }
+
+    .infobox-title {
+      background: #0d3a70;
+      color: #fff;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 10px;
+    }
+
+    .infobox-image {
+      background: #0a1426;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .infobox-caption {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      background: var(--content-bg);
+    }
+
+    .infobox-header {
+      background: #174d8c;
+      color: #fff;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 5px 8px;
+    }
+
+    .infobox-row {
+      display: grid;
+      grid-template-columns: 102px 1fr;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--content-bg);
+    }
+
+    .infobox-row:last-child {
+      border-bottom: none;
+    }
+
+    .infobox-label {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .infobox-value {
+      color: var(--text);
+    }
+
+    /* TOC */
+    .toc {
+      display: inline-block;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin: 14px 0 20px;
+      font-size: 13px;
+    }
+
+    .toc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 16px;
+    }
+
+    .toc-toggle {
+      background: none;
+      border: none;
+      color: var(--link);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .toc ol {
+      padding-left: 18px;
+    }
+
+    .toc li {
+      margin: 2px 0;
+    }
+
+    /* Prose & Headings */
+    p {
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin: 26px 0 12px;
+      clear: left;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 16px 0 8px;
+    }
+
+    ul.wiki-list {
+      margin: 6px 0 14px 22px;
+    }
+
+    ul.wiki-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Wikitable */
+    table.wikitable {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13.5px;
+    }
+
+    table.wikitable th,
+    table.wikitable td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.wikitable th {
+      background: var(--surface);
+      font-weight: 700;
+    }
+
+    .categories-bar {
+      margin-top: 26px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 4px;
+      font-size: 12.5px;
+      clear: both;
+    }
+
+    /* Right Rail */
+    .right-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .rail-card {
+      background: var(--content-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 13px;
+    }
+
+    .rail-card h4 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popular-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .popular-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pop-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--fandom-plum);
+      color: #f3e6f2;
+      padding: 20px 28px;
+      font-size: 12px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e1e1e;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 960px) {
+      .page-container {
+        grid-template-columns: 1fr;
+      }
+
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .global-rail {
+        display: none;
+      }
+
+      .app-shell {
+        margin-left: 0;
+      }
+
+      .article-card {
+        padding: 18px;
+      }
+
+      .article-title {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Left Fandom Rail -->
+  <aside class="global-rail" aria-label="Fandom navigation">
+    <div class="fandom-mark" title="Fandom">F</div>
+    <button class="rail-btn" type="button" onclick="showToast('Exploring Fandom wikis')">&#127760;<span>Explore</span></button>
+    <button class="rail-btn" type="button" onclick="document.getElementById('search-input').focus()">&#128269;<span>Search</span></button>
+    <button class="rail-btn" type="button" onclick="showToast('DVD Wiki Discussions')">&#128172;<span>Discuss</span></button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn" id="theme-toggle" type="button" title="Toggle dark/light theme">&#9790;<span>Theme</span></button>
+  </aside>
+
+  <div class="app-shell">
+    <!-- Community Header -->
+    <header class="community-header">
+      <div class="community-top">
+        <div class="wiki-identity">
+          <div class="wiki-wordmark">DVD</div>
+          <div>
+            <div class="wiki-title">DVD Wiki</div>
+            <div class="wiki-sub">Fandom &bull; Home Video, DVD &amp; Blu-ray Database</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <form class="wiki-search" onsubmit="event.preventDefault(); showToast('Searching DVD Wiki for: ' + (this.q.value || 'Star Wars: The Clone Wars'));">
+            <input id="search-input" name="q" type="text" placeholder="Search DVD Wiki" />
+            <button type="submit">Go</button>
+          </form>
+        </div>
+      </div>
+      <nav class="wiki-nav" aria-label="Wiki navigation">
+        <a class="active" href="#top">Explore</a>
+        <a href="#technical-specs">Releases</a>
+        <a href="#special-features">Special Features</a>
+        <a href="#voice-cast">Cast</a>
+        <a href="#references">Community</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-container" id="top">
+      <article class="article-card">
+        <div class="article-cats">
+          in: <a href="#cat-bluray">2008 Blu-ray releases</a>, <a href="#cat-warner">Warner Home Video</a>, <a href="#cat-sw">Star Wars</a>
+        </div>
+
+        <div class="article-top">
+          <h1 class="article-title"><em>Star Wars: The Clone Wars</em> (2008 Blu-ray)</h1>
+          <div class="page-actions">
+            <button class="btn-wiki primary" type="button" onclick="showToast('Source editor is read-only in this preview.')">Edit</button>
+            <button class="btn-wiki" type="button" onclick="showToast('Page history: Last updated Nov 2008 spec archive.')">History</button>
+            <button class="btn-wiki" type="button" onclick="showToast('Added page to watchlist.')">Follow</button>
+          </div>
+        </div>
+
+        <div class="article-lead-meta">
+          From DVD Wiki &bull; United States Blu-ray Disc release: <strong>November 11, 2008</strong>
+        </div>
+
+        <!-- Portable Infobox -->
+        <aside class="infobox" aria-label="Release infobox">
+          <div class="infobox-title">Star Wars: The Clone Wars</div>
+          <div class="infobox-image">
+            <svg viewBox="0 0 220 280" width="190" height="242" role="img" aria-label="Star Wars: The Clone Wars 2008 Blu-ray cover art">
+              <defs>
+                <linearGradient id="bgSpace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#050b18"/>
+                  <stop offset="50%" stop-color="#112b54"/>
+                  <stop offset="100%" stop-color="#07101f"/>
+                </linearGradient>
+              </defs>
+              <rect x="6" y="4" width="208" height="272" rx="10" fill="#0d6efd"/>
+              <text x="110" y="23" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" letter-spacing="2.2">BLU-RAY DISC</text>
+              <rect x="14" y="32" width="192" height="236" rx="3" fill="url(#bgSpace)"/>
+              <circle cx="110" cy="166" r="56" fill="#1f6ed4" opacity="0.22"/>
+              <line x1="48" y1="218" x2="148" y2="128" stroke="#5ec5ff" stroke-width="5" stroke-linecap="round"/>
+              <line x1="48" y1="218" x2="148" y2="128" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="172" y1="218" x2="72" y2="132" stroke="#8df038" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="172" y1="218" x2="72" y2="132" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="110" y="68" text-anchor="middle" fill="#ffe81f" font-size="22" font-weight="900" letter-spacing="2">STAR WARS</text>
+              <text x="110" y="82" text-anchor="middle" fill="#d9ecff" font-size="8.5" font-weight="700" letter-spacing="4">THE</text>
+              <text x="110" y="102" text-anchor="middle" fill="#ffe81f" font-size="19" font-weight="900" letter-spacing="1.5">CLONE WARS</text>
+              <text x="110" y="242" text-anchor="middle" fill="#dbeafe" font-size="7.5" font-weight="600">DIRECTED BY DAVE FILONI &bull; 2008</text>
+              <text x="110" y="256" text-anchor="middle" fill="#ffffff" font-size="6.8" opacity="0.82">WARNER HOME VIDEO &bull; PG &bull; 98 MIN</text>
+            </svg>
+          </div>
+          <div class="infobox-caption">United States Blu-ray cover art (Nov 11, 2008)</div>
+
+          <div class="infobox-header">Release Details</div>
+          <div class="infobox-row"><span class="infobox-label">Format</span><span class="infobox-value">Blu-ray Disc (BD-50)</span></div>
+          <div class="infobox-row"><span class="infobox-label">Release Date</span><span class="infobox-value">November 11, 2008</span></div>
+          <div class="infobox-row"><span class="infobox-label">Country</span><span class="infobox-value">United States</span></div>
+          <div class="infobox-row"><span class="infobox-label">Distributor</span><span class="infobox-value">Warner Home Video</span></div>
+          <div class="infobox-row"><span class="infobox-label">Studio</span><span class="infobox-value">Lucasfilm Animation</span></div>
+          <div class="infobox-row"><span class="infobox-label">Rating</span><span class="infobox-value">PG</span></div>
+          <div class="infobox-row"><span class="infobox-label">Runtime</span><span class="infobox-value">98 minutes</span></div>
+          <div class="infobox-row"><span class="infobox-label">Chapters</span><span class="infobox-value">46</span></div>
+          <div class="infobox-row"><span class="infobox-label">Region Code</span><span class="infobox-value">Region Free</span></div>
+          <div class="infobox-row"><span class="infobox-label">Case</span><span class="infobox-value">Standard Amaray Blu-ray case</span></div>
+
+          <div class="infobox-header">Production Credits</div>
+          <div class="infobox-row"><span class="infobox-label">Director</span><span class="infobox-value">Dave Filoni</span></div>
+          <div class="infobox-row"><span class="infobox-label">Writers</span><span class="infobox-value">Henry Gilroy, Steven Melching, Scott Murphy</span></div>
+          <div class="infobox-row"><span class="infobox-label">Producer</span><span class="infobox-value">Catherine Winder</span></div>
+          <div class="infobox-row"><span class="infobox-label">Music</span><span class="infobox-value">Kevin Kiner</span></div>
+        </aside>
+
+        <!-- Lead Paragraphs -->
+        <p>
+          <strong><em>Star Wars: The Clone Wars</em></strong> is the United States high-definition
+          home video release of the 2008 animated theatrical feature directed by Dave Filoni and produced by
+          Lucasfilm Animation. Distributed by <strong>Warner Home Video</strong>, the Blu-ray Disc was released
+          in the United States on <strong>November 11, 2008</strong>, alongside single-disc and two-disc Special
+          Edition DVD releases.
+        </p>
+        <p>
+          Theatrically released in the United States on August 15, 2008, the 98-minute film serves as the
+          feature-length launch of the animated <em>Clone Wars</em> series and introduces Ahsoka Tano as
+          Anakin Skywalker&rsquo;s Padawan.
+        </p>
+
+        <!-- Table of Contents -->
+        <div class="toc" id="toc">
+          <div class="toc-head">
+            <span>Contents</span>
+            <button class="toc-toggle" id="toc-toggle" type="button">[hide]</button>
+          </div>
+          <ol id="toc-list">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#technical-specs">Technical Specifications</a></li>
+            <li><a href="#special-features">Special Features</a></li>
+            <li><a href="#voice-cast">Voice Cast</a></li>
+            <li><a href="#release-notes">Release Notes</a></li>
+            <li><a href="#references">References</a></li>
+          </ol>
+        </div>
+
+        <h2 id="overview">Overview</h2>
+        <p>
+          Set between <em>Star Wars: Episode II &ndash; Attack of the Clones</em> and <em>Episode III &ndash; Revenge
+          of the Sith</em>, the film follows Jedi Knights Anakin Skywalker and Obi-Wan Kenobi alongside Anakin&rsquo;s
+          newly assigned Padawan, Ahsoka Tano, as they navigate the galactic conflict against Count Dooku and the
+          Separatist forces.
+        </p>
+
+        <h2 id="technical-specs">Technical Specifications</h2>
+        <table class="wikitable">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Disc Format</strong></td>
+              <td>1&times; Blu-ray Disc (BD-50, 50 GB), Region A</td>
+            </tr>
+            <tr>
+              <td><strong>Video Codec &amp; Resolution</strong></td>
+              <td>VC-1 (16.93 Mbps average), 1080p High Definition</td>
+            </tr>
+            <tr>
+              <td><strong>Aspect Ratio</strong></td>
+              <td>2.40:1 Widescreen (Original Theatrical Aspect Ratio)</td>
+            </tr>
+            <tr>
+              <td><strong>Audio</strong></td>
+              <td>English Dolby TrueHD 5.1 EX (48 kHz / 2.0 Mbps), English/French (Canadian)/Spanish/Portuguese Dolby Digital 5.1 EX (640 kbps)</td>
+            </tr>
+            <tr>
+              <td><strong>Feature Runtime</strong></td>
+              <td>98 minutes (46 chapters)</td>
+            </tr>
+            <tr>
+              <td><strong>Packaging</strong></td>
+              <td>Standard blue Amaray Blu-ray keep case</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="special-features">Special Features</h2>
+
+        <h3>All Releases</h3>
+        <ul class="wiki-list">
+          <li><strong>Audio Commentary:</strong> <em>A Creative Conversation</em> with Director Dave Filoni, Producer Catherine Winder, Writer Henry Gilroy, and Editor Jason W.A. Tucker.</li>
+        </ul>
+
+        <h3>Shared with 2-Disc Special Edition DVD</h3>
+        <ul class="wiki-list">
+          <li><em>Star Wars: The Clone Wars &ndash; The Untold Stories</em> (25 min)</li>
+          <li><em>The Voices of Star Wars: The Clone Wars</em></li>
+          <li><em>A New Score</em></li>
+          <li><strong>Gallery:</strong> Concept art, design plans, and maquettes</li>
+          <li><strong>Webisodes (6, 21 min total):</strong> <em>Introducing Star Wars: The Clone Wars</em>, <em>Epic Battles</em>, <em>The Clones Are Coming</em>, <em>Heroes</em>, <em>Villains</em>, and <em>Anakin&rsquo;s Padawan</em> (with <em>Play All</em>)</li>
+          <li><strong>Deleted Scenes (4):</strong> <em>Through the Tanks</em>, <em>Rancor Pit</em>, <em>Platform Droid Fight</em>, and <em>Cargo Bay</em> (with <em>Play All</em>)</li>
+          <li><strong>Trailers:</strong> <em>Launch Trailer</em>, <em>Dark Trailer</em>, and <em>Star Wars: The Clone Wars Videogame Trailer</em> (with <em>Play All</em>)</li>
+        </ul>
+
+        <h3>Blu-ray Exclusive Features</h3>
+        <ul class="wiki-list">
+          <li><strong>Video Commentary:</strong> <em>A Creative Conversation</em> with Director Dave Filoni, Producer Catherine Winder, Writer Henry Gilroy, and Editor Jason W.A. Tucker</li>
+          <li><strong><em>The Hologram Memory Test</em>:</strong> Interactive Blu-ray game/feature</li>
+        </ul>
+
+        <h2 id="voice-cast">Voice Cast</h2>
+        <ul class="wiki-list">
+          <li><strong>Matt Lanter</strong> as Anakin Skywalker</li>
+          <li><strong>Ashley Eckstein</strong> as Ahsoka Tano</li>
+          <li><strong>James Arnold Taylor</strong> as Obi-Wan Kenobi</li>
+          <li><strong>Dee Bradley Baker</strong> as Clone Troopers / Captain Rex</li>
+          <li><strong>Tom Kane</strong> as Yoda / Narrator</li>
+          <li><strong>Christopher Lee</strong> as Count Dooku</li>
+          <li><strong>Samuel L. Jackson</strong> as Mace Windu</li>
+          <li><strong>Anthony Daniels</strong> as C-3PO</li>
+          <li><strong>Nika Futterman</strong> as Asajj Ventress</li>
+        </ul>
+
+        <h2 id="release-notes">Release Notes</h2>
+        <ul class="wiki-list">
+          <li>Released day-and-date with the Single-Disc Widescreen DVD and Two-Disc Special Edition DVD in the United States on November 11, 2008.</li>
+          <li>The 2008 Blu-ray release is distinct from the later <em>Star Wars: The Clone Wars &ndash; The Complete Season One</em> Blu-ray set.</li>
+        </ul>
+
+        <h2 id="references">References</h2>
+        <ul class="wiki-list">
+          <li>Blu-ray.com &ndash; <em>Star Wars: The Clone Wars</em> Blu-ray technical specs (Nov 11, 2008 US release)</li>
+          <li>DVDBeaver &ndash; <em>Star Wars: The Clone Wars</em> Blu-ray review (BD-50, Region A, 46 chapters)</li>
+          <li>DVD Database (Fandom) &ndash; <em>Star Wars: The Clone Wars</em> bonus features listing</li>
+        </ul>
+
+        <div class="categories-bar">
+          <strong>Categories:</strong>
+          <a href="#cat-bluray">2008 Blu-ray releases</a> &bull;
+          <a href="#cat-nov2008">November 2008 releases</a> &bull;
+          <a href="#cat-warner">Warner Home Video</a> &bull;
+          <a href="#cat-lucasfilm">Lucasfilm Animation</a> &bull;
+          <a href="#cat-sw">Star Wars</a>
+        </div>
+      </article>
+
+      <!-- Right Sidebar -->
+      <aside class="right-rail" aria-label="Wiki sidebar">
+        <div class="rail-card">
+          <h4>Release Quick Facts</h4>
+          <p style="margin-bottom:6px;"><strong>US Street Date:</strong><br />November 11, 2008</p>
+          <p style="margin-bottom:6px;"><strong>Disc Count:</strong> 1 (BD-50)</p>
+          <p style="margin-bottom:6px;"><strong>Audio:</strong> Dolby TrueHD 5.1 EX</p>
+          <p style="margin-bottom:0;"><strong>Aspect Ratio:</strong> 2.40:1</p>
+        </div>
+
+        <div class="rail-card">
+          <h4>Popular Pages</h4>
+          <ul class="popular-list">
+            <li><span class="pop-dot"></span><a href="#top">Star Wars: The Clone Wars (2008 DVD)</a></li>
+            <li><span class="pop-dot"></span><a href="#top">300 (2007 US Blu-ray)</a></li>
+            <li><span class="pop-dot"></span><a href="#top">The Clone Wars: Season One (Blu-ray)</a></li>
+            <li><span class="pop-dot"></span><a href="#top">Warner Home Video Blu-ray Releases</a></li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>Fan-style mockup of DVD Wiki on Fandom &bull; Not affiliated with Fandom, Inc., Lucasfilm Ltd., or Warner Bros. Entertainment.</span>
+        <span>Community content styled for informational preview &bull; US Blu-ray Release: November 11, 2008</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    // Collapsible Table of Contents
+    const tocToggle = document.getElementById("toc-toggle");
+    const tocList = document.getElementById("toc-list");
+    tocToggle.addEventListener("click", () => {
+      const hidden = tocList.style.display === "none";
+      tocList.style.display = hidden ? "block" : "none";
+      tocToggle.textContent = hidden ? "[hide]" : "[show]";
+    });
+
+    // Dark/Light Theme toggle
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      showToast(document.body.classList.contains("dark") ? "Dark theme enabled" : "Light theme enabled");
+    });
+  </script>
+</body>
+</html>
